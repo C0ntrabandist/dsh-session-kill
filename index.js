@@ -152,7 +152,7 @@ export function apply(ctx) {
         throw new DeleteError('session-delete/schedule-failed', `Could not remove a scheduled task aimed at this session: ${errorText(error)}`, error)
       }
       if (result !== null && typeof result === 'object' && result.deleted === false && result.code !== 'schedule_not_found') {
-        throw new DeleteError('session-delete/schedule-failed', `Could not remove scheduled task \"${task.id}\" (${String(result.code ?? 'delete was not confirmed')}).`)
+        throw new DeleteError('session-delete/schedule-failed', `Could not remove scheduled task "${task.id}" (${String(result.code ?? 'delete was not confirmed')}).`)
       }
       if (result?.deleted === true) removed += 1
     }
@@ -220,7 +220,7 @@ export function apply(ctx) {
 
     for (const workspace of registry.list()) {
       if (!workspace.sessionIds.includes(sessionId)) continue
-      await attempt(`could not detach the session from workspace \"${workspace.id}\"`, () => workspace.detachSession(sessionId))
+      await attempt(`could not detach the session from workspace "${workspace.id}"`, () => workspace.detachSession(sessionId))
     }
     if (registry.pinnedSessionIds.includes(sessionId)) {
       await attempt('could not remove the session pin', () => registry.unpinSession(sessionId))
@@ -277,7 +277,7 @@ export function apply(ctx) {
         throw new DeleteError('session-delete/unsupported-storage', 'The stored session has no removable JSONL location; no files were deleted.')
       }
       if (location.kind !== 'jsonl') {
-        throw new DeleteError('session-delete/unsupported-storage', `This version can only delete sessions stored by the bundled JSONL persistence backend (found \"${String(location.kind)}\"). No files were deleted.`)
+        throw new DeleteError('session-delete/unsupported-storage', `This version can only delete sessions stored by the bundled JSONL persistence backend (found "${String(location.kind)}"). No files were deleted.`)
       }
       const sessionDirectory = path.dirname(location.path)
       if (path.dirname(sessionDirectory) === sessionDirectory) {
@@ -346,7 +346,7 @@ export function apply(ctx) {
       return { ok: false, error: { code: 'session-delete/forbidden', message: 'Only the Harness owner can delete sessions.', details: {} } }
     }
     if (endpoint !== ENDPOINT) {
-      return { ok: false, error: { code: 'session-delete/not-found', message: `Unknown session-delete endpoint \"${endpoint}\".`, details: {} } }
+      return { ok: false, error: { code: 'session-delete/not-found', message: `Unknown session-delete endpoint "${endpoint}".`, details: {} } }
     }
     let sessionId
     try {
@@ -358,7 +358,7 @@ export function apply(ctx) {
         ? error.code
         : 'session-delete/failed'
       const message = errorText(error)
-      if (typeof ctx.logger?.warn === 'function') ctx.logger.warn(`session-delete: failed for \"${sessionId ?? 'invalid request'}\": ${message}`)
+      if (typeof ctx.logger?.warn === 'function') ctx.logger.warn(`session-delete: failed for "${sessionId ?? 'invalid request'}": ${message}`)
       return { ok: false, error: { code, message, details: sessionId === undefined ? {} : { sessionId } } }
     }
   }
