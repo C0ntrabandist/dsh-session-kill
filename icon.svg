@@ -1,0 +1,20 @@
+<svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M14.7 8.8C14.7 7.69543 15.5954 6.8 16.7 6.8H19.3C20.4046 6.8 21.3 7.69543 21.3 8.8V10.2H25.2C25.7523 10.2 26.2 10.6477 26.2 11.2C26.2 11.7523 25.7523 12.2 25.2 12.2H10.8C10.2477 12.2 9.8 11.7523 9.8 11.2C9.8 10.6477 10.2477 10.2 10.8 10.2H14.7V8.8Z" fill="url(#session-delete-lid)"/>
+  <path d="M10.55 13.9H25.45L24.57 26.62C24.48 27.88 23.44 28.86 22.18 28.86H13.82C12.56 28.86 11.52 27.88 11.43 26.62L10.55 13.9Z" fill="url(#session-delete-body)"/>
+  <path d="M13.1 13.9H22.9L22.4 26.45C22.35 27.34 21.62 28.04 20.73 28.04H15.27C14.38 28.04 13.65 27.34 13.6 26.45L13.1 13.9Z" fill="url(#session-delete-inner)" fill-opacity=".42"/>
+  <path d="M15.55 17.6V24.35M20.45 17.6V24.35" stroke="white" stroke-width="1.9" stroke-linecap="round"/>
+  <defs>
+    <linearGradient id="session-delete-lid" x1="18" y1="6.8" x2="18" y2="12.2" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FF8A78"/>
+      <stop offset="1" stop-color="#E45766"/>
+    </linearGradient>
+    <linearGradient id="session-delete-body" x1="18" y1="13.9" x2="18" y2="28.86" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F17A75"/>
+      <stop offset="1" stop-color="#CC4C64"/>
+    </linearGradient>
+    <linearGradient id="session-delete-inner" x1="18" y1="13.9" x2="18" y2="28.04" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8C2949"/>
+      <stop offset="1" stop-color="#8C2949"/>
+    </linearGradient>
+  </defs>
+</svg>

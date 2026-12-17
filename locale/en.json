@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Session delete",
+    "description": "Adds Delete session to the session menu. Permanently removes the session log, search-index rows, projection cache, workspace membership, and schedules aimed at it. The action asks for confirmation in the UI and is not exposed as an agent tool."
+  }
+}
